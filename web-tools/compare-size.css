@@ -24,7 +24,7 @@ header {
 	align-items: center;
 	position: relative;
 	width: calc(100% - 40px);
-	height: calc(100vh - 260px);
+	height: calc(100vh - 200px);
 	min-height: 400px;
 	margin: 0px 20px 20px 20px;
 	border-radius: var(--corl);
@@ -2042,6 +2042,13 @@ input[type="color"]::-moz-color-swatch {border:none}
 }
 
 @media screen and (max-width: 500px) {
+	.menu-primary-button div img {
+		padding: 4px !important;
+	}
+	.menu-primary-button div b {
+		display: none !important;
+	}
+
 	.modal-overview {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 30px;

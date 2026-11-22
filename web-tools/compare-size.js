@@ -320,6 +320,7 @@ const surprises = [
 		{title:'A Man and a Tyrannosaurus Rex', ids:[4,108]},
 		{title:'A Man and a Titanoboa Cerrejonensis', ids:[4,405]},
 		{title:`A Man, a Giraffe, and Noah's Ark`, ids:[4,26,181]},
+		{title:'A Man, a Giraffe, and a Bigfin Squid', ids:[4,26,421]},
 		// ANIMAL vs ANIMAL
 		{title:'An African Bush Elephant and a Giraffe', ids:[177,26]},
 		{title:'A Hippopotamus and an African Bush Elephant', ids:[267,177]},
@@ -328,6 +329,7 @@ const surprises = [
 		{title:'A Male Lion and an African Bush Elephant', ids:[185,177]},
 		{title:'An African Bush Elephant and a Woolly Mammoth', ids:[177,178]},
 		{title:'A Moose and an African Bush Elephant', ids:[464,177]},
+		{title:'An Ostrich and an African Bush Elephant', ids:[269,177]},
 		{title:'A Moose and an Ostrich', ids:[464,269]},
 		{title:'A Black Bear and a Grizzly Bear', ids:[490,182]},
 		{title:'A Grizzly Bear and a Moose', ids:[182,464]},
@@ -376,6 +378,8 @@ const surprises = [
 		{title:'A Boeing 747 and the Bagger 293', ids:[113,103]},
 		{title:'A Boeing 747 and the International Space Station', ids:[113,194]},
 		{title:'A House and a Boeing 747', ids:[417,113]},
+		{title:'A Wind Turbine and a California Redwood', ids:[479,138]},
+		{title:'A House and a California Redwood', ids:[417,138]},
 		{title:'A Bell 206L4 and a Mil Mi-26', ids:[135,136]},
 		{title:'A Cessna 172 Skyhawk and a Boeing 747', ids:[74,113]},
 		{title:'The Titanic and a Cruise Ship', ids:[84,87]},
@@ -393,10 +397,20 @@ const surprises = [
 	];
 
 async function surpriseMe() {
+	clearCanvas();
 	const surprise = surprises[Math.round(Math.random()*(surprises.length-1))];
 	for (let i=0; i < surprise.ids.length; i++) {
-		addObjectToCanvas(catalog[objectIndexMap.get(surprise.ids[i])], true);
+		addObjectToCanvas(catalog[objectIndexMap.get(surprise.ids[i])], i === surprise.ids.length-1, true);
 	}
+}
+
+function clearCanvas() {
+	canvasObjects = [];
+	canvasObjectsList.innerHTML = '';
+	canvasObjectsGroup.innerHTML = '';
+	canvasSelectionGroup.innerHTML = '';
+	canvasLabelsGroup.innerHTML = '';
+	groundLine.style.display = 'none';
 }
 
 // —————————— FULLSCREEN ——————————
@@ -627,7 +641,7 @@ function toggleCatalogSortDropdown(e) {
 // —————————— SEARCH ——————————
 
 const opts = {};
-		const weights = Object.assign({ name: 10, category: 9, tags: 9 }, opts.weights);
+		const weights = Object.assign({ name: 10, category: 9, tags: 4 }, opts.weights);
 		const fuzzyMax = opts.fuzzyMaxDistance ?? 2;
 		const fuzzyMinLen = opts.minTokenLenForFuzzy ?? 4;
 		const minSubstringLen = opts.minSubstringLen ?? 3; // shorter token must be at least this long
@@ -1579,7 +1593,7 @@ canvasObjectsList.addEventListener('reorder', async () => {
 	updateCanvas();
 });
 
-async function addObjectToCanvas(obj, updateUI = true) {
+async function addObjectToCanvas(obj, updateUI = true, onlyUpdateList = false) {
 	const instance = structuredClone(obj);
 	const defaultAngle = getObjectImageData(instance).default;
 	canvasObjects.push(instance);
@@ -1601,9 +1615,11 @@ async function addObjectToCanvas(obj, updateUI = true) {
 	hideCanvasWelcomeStarter();
 	hideCanvasObjectsEmpty();
 
-	if (updateUI === true) {
+	if (updateUI === true || onlyUpdateList === true) {
 		canvasObjectsList.appendChild(getObjectListItem(instance));
+	}
 
+	if (updateUI === true) {
 		const s = await getObjectSVG(instance);
 		canvasObjectsGroup.appendChild(s.element);
 		attachCanvasObjectInteraction(s.element, canvasObjects[canvasObjects.length - 1]);
@@ -3490,7 +3506,7 @@ function modal(type = 'empty', args = {}) {
 					${obj.height ? `<span><p>Height</p><b>${formatDimensions(obj, unitMode, 'height')} <i>(${formatDimensions(obj, unitMode === 'metric' ? 'imperial':'metric', 'height')})</i>${obj.unsureSize ? ` <img src="/static/images/icons/info-warning2.svg" alt="Warning icon" title="WARNING: The size of this object is uncertain.">`:''}</b></span>`:''}
 					${obj.mass ? `<span><p>Mass/Weight</p><b>${formatMass(obj.mass, obj.massScale, unitMode)} <i>(${formatMass(obj.mass, obj.massScale, unitMode === 'metric' ? 'imperial':'metric')})</i>${obj.unsureMass ? ` <img src="/static/images/icons/info-warning2.svg" alt="Warning icon" title="WARNING: The mass of this object is uncertain.">`:''}</b></span>`:''}
 					<span><p>Category</p><b>${obj.category.replace(/>/g, ' > ')}</b></span>
-					<span><p>Created</p><b>${formatDate(obj.createdOn)}</b></stepspan>
+					<span><p>Created</p><b>${formatDate(obj.createdOn)}</b></span>
 					${obj.modifiedOn ? `<span><p>Modified</p><b>${formatDate(obj.modifiedOn)}</b></span>`:''}
 				</div>
 				<div class="modal-details">
