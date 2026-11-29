@@ -179,6 +179,7 @@ const metricUnits = UNIT_SYSTEMS['metric-length'].units;
 const imperialUnits = UNIT_SYSTEMS['imperial-length'].units;
 
 const scaleToMassUnit = {
+	1e-30: 'qg',
 	1e-27: 'yg',
 	1e-24: 'zg',
 	1e-21: 'ag',
@@ -200,6 +201,7 @@ const scaleToMassUnit = {
 
 const MASS_UNITS = {
 	metric:[
+		{ abbr: 'qg', scale: 1e-30, threshold: 1 },
 		{ abbr: 'yg', scale: 1e-27, threshold: 1 },
 		{ abbr: 'zg', scale: 1e-24, threshold: 1 },
 		{ abbr: 'ag', scale: 1e-21, threshold: 1 },
