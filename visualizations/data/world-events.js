@@ -193,6 +193,13 @@ const worldEvents = [
 		type:"world-population-increases",
 	},
 	{
+		date:"1961-10-30",
+		title:"<p>The </p><b>Tsar Bomba</b><p> is detonated.</p>",
+		description:"The Tsar Bomba was and still is the most powerful nuclear weapon or weapon of any kind ever constructed and tested.",
+		major:true,
+		type:"human-destruction",
+	},
+	{
 		date:"1963-11-22",
 		title:"<b>John F. Kennedy is assassinated</b><p>.</p>",
 		description:"The 35th president of the United States was assassinated while riding in his motorcade in Dallas, Texas. The assassin is highly debated to this day.",
