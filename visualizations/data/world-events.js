@@ -1019,4 +1019,12 @@ const worldEvents = [
 		major:true,
 		type:"human-accomplishment",
 	},
+	{
+		date:"2026-8-30",
+		title:"<p>The </p><b>Nancy Grace Roman Space Telescope</b><p> is launched.</p>",
+		description:"NASA launches it's Roman Telescope into space to capture super-high resolution wide angle images of space.",
+		major:true,
+		type:"spacecraft-launch",
+		recommended:"Lochlan",
+	},
 ];
